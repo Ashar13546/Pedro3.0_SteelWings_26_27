@@ -34,7 +34,7 @@ public class SideWallRP extends LinearOpMode {
     private final Pose path1 = poseFactory.of(83, 120, 95);
     private final Pose point2 = poseFactory.of(125, 95, 0);
     private final Pose point3 = poseFactory.of(83, 120, 95);
-    private final Pose point4 = poseFactory.of(125, 45, 180); // 130
+    private final Pose point4 = poseFactory.of(130, 50, 180); // 130
     private final Pose point4Control1 = poseFactory.of(40, 6, 0);
 
 

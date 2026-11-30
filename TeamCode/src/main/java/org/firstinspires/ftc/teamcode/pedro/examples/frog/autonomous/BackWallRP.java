@@ -35,7 +35,7 @@ public class BackWallRP extends LinearOpMode {
     private final Pose path1 = poseFactory.of(83, 120, 275-180);
     private final Pose point2 = poseFactory.of(125, 95, 0);
     private final Pose point3 = poseFactory.of(83, 120, 275-180);
-    private final Pose point4 = poseFactory.of(125, 45, 180); // x 125
+    private final Pose point4 = poseFactory.of(130, 50, 180); // x 125
     private final Pose point4Control1 = poseFactory.of(118, 121, 0);
 
 
