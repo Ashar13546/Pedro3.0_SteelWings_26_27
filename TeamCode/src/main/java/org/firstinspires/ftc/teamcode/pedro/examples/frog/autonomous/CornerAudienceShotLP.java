@@ -37,7 +37,7 @@ public class CornerAudienceShotLP extends LinearOpMode {
     private final Pose path1 = poseFactory.of(81.5452, 19.5471, 265);
     private final Pose path1Control1 = poseFactory.of(110.8538, 31.3498, 0);
     private final Pose point2Start = poseFactory.of(81.5452, 19.5471, 265);
-    private final Pose point2 = poseFactory.of(130, 20, 180);
+    private final Pose point2 = poseFactory.of(128, 20, 180);
     private final Pose point2Control1 = poseFactory.of(97.5671, 28.5084, 0);
 
     // Autonomous routine

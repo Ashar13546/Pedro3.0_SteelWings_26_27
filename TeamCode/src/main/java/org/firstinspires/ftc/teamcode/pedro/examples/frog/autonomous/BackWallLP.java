@@ -11,6 +11,7 @@ import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.parallel;
+import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -18,6 +19,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.ServoSubclass;
+import org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.ShootSequence;
 import org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.ShooterSubclass;
 import org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.TransferSubclass;
 
@@ -35,7 +37,7 @@ public class BackWallLP extends LinearOpMode {
     private final Pose path1 = poseFactory.of(83, 120, 275-180);
     private final Pose point2 = poseFactory.of(125, 95, 0);
     private final Pose point3 = poseFactory.of(83, 120, 275-180);
-    private final Pose point4 = poseFactory.of(130, 20, 180); //x 130
+    private final Pose point4 = poseFactory.of(128, 20, 180); //x 130
     private final Pose point4Control1 = poseFactory.of(45, 15, 0);
 
 
@@ -48,24 +50,17 @@ public class BackWallLP extends LinearOpMode {
                 follow(follower, shootPos1()),
 
                 // 2. spin up the shooter & wait till targetRPM
-                instant(() -> shooter.shooterOn(3150)),
-                waitUntil(() -> shooter.isAtVelocity(3150)),
-
-                // 3. move servo & turn intake+transfer on for 3s then turn everything off & lower ramp servo
-                sequential(
-                        instant(() -> {
-                            servo.servoShoot();
-                            transfer.transferShoot();
-                        }),
-                        waitMs(3000),
-                        instant(() -> {
-                            shooter.shooterOff();
-                            transfer.transferOff();
-                            servo.servoBlock();
-                            servo.servoDown();
-                        }),
-                        waitMs(1000)
+                race(
+                        ShootSequence.rapidFire4(3300, shooter, transfer, servo),
+                        waitMs(10000)
                 ),
+                instant(() -> {
+                    shooter.shooterOff();
+                    transfer.transferOff();
+                    servo.servoBlock();
+                    servo.servoDown();
+                }),
+                waitMs(1000),
 
                 // 4. drive to flower & intake more pollen for 1.5s then stop
                 parallel(
@@ -74,7 +69,7 @@ public class BackWallLP extends LinearOpMode {
                                 instant(() -> {
                                     transfer.transferOn();
                                 }),
-                                waitMs(1500),
+                                waitMs(2500),
                                 instant(() -> {
                                     transfer.transferOff();
                                 })
@@ -83,28 +78,18 @@ public class BackWallLP extends LinearOpMode {
 
                 // 5. drive to shooting pos (again)
                 follow(follower, shootPos2()),
+                instant(() -> servo.servoUp()),
 
                 // 6. spin up the shooter & wait till targetRPM (again) & raise ramp servo
-
-                instant(() -> {
-                    shooter.shooterOn(3150);
-                    servo.servoUp();
-                }),
-                waitUntil(() -> shooter.isAtVelocity(3150)),
-
-                // 7. move servo & turn intake+transfer on for 3s then turn everything off (again)
-                sequential(
-                        instant(() -> {
-                            servo.servoShoot();
-                            transfer.transferShoot();
-                        }),
-                        waitMs(3000),
-                        instant(() -> {
-                            shooter.shooterOff();
-                            transfer.transferOff();
-                            servo.servoBlock();
-                        })
+                race(
+                        ShootSequence.rapidFire4(3300, shooter, transfer, servo),
+                        waitMs(10000)
                 ),
+                instant(() -> {
+                    shooter.shooterOff();
+                    transfer.transferOff();
+                    servo.servoBlock();
+                }),
 
                 // 8. drive to park
                 follow(follower, park())

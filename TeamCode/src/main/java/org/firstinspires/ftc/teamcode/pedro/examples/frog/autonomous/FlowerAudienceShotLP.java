@@ -36,7 +36,7 @@ public class FlowerAudienceShotLP extends LinearOpMode {
     private final Pose start = poseFactory.of(80, 10.5, 270);
     private final Pose path1 = poseFactory.of(81.55, 19.5471, 265);
     private final Pose point2Start = poseFactory.of(81.55, 19.5471, 265);
-    private final Pose point2 = poseFactory.of(130, 20, 180);
+    private final Pose point2 = poseFactory.of(128, 20, 180);
     private final Pose point2Control1 = poseFactory.of(97.57, 28.51, 0);
 
     // Autonomous routine
