@@ -51,7 +51,7 @@ public class BackWallRP extends LinearOpMode {
 
                 // 2. spin up the shooter & wait till targetRPM
                 race(
-                        ShootSequence.rapidFire4(3300, shooter, transfer, servo),
+                        ShootSequence.rapidFire4(3200, shooter, transfer, servo),
                         waitMs(10000)
                 ),
                 instant(() -> {
@@ -82,7 +82,7 @@ public class BackWallRP extends LinearOpMode {
 
                 // 6. spin up the shooter & wait till targetRPM (again) & raise ramp servo
                 race(
-                        ShootSequence.rapidFire4(3300, shooter, transfer, servo),
+                        ShootSequence.rapidFire4(3200, shooter, transfer, servo),
                         waitMs(10000)
                 ),
                 instant(() -> {

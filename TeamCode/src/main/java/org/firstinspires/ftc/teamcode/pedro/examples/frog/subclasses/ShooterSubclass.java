@@ -18,7 +18,7 @@ public class ShooterSubclass {
     public static double kI = 0.0;
     public static double kD = 0.0;
 
-    public static double targetRPM = 3300;
+    public static double targetRPM = 3200;
     public static double tolerance = 200;
     public static double maxRPM = 5000;
     public static double filterAlpha = 1.0;
