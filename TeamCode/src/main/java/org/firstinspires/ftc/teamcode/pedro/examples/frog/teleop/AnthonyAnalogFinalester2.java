@@ -16,7 +16,7 @@ import org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.TransferSub
 import static com.pedropathing.api.Paths.line;
 import static org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.ShootSequence.rapidFire4;
 
-@TeleOp(name = "Fixed Crash Testing DriveOrHold")
+@TeleOp(name = "5.2 Fixed Crash Testing DriveOrHold")
 public class AnthonyAnalogFinalester2 extends OpMode {
     private Follower follower;
     private ShooterSubclass shooter;
@@ -92,7 +92,7 @@ public class AnthonyAnalogFinalester2 extends OpMode {
         }
 
         if (!weaverDriving) {
-            if (!gamepad1.a) {
+            if (!gamepad1.left_stick_button) {
                 ManualDrive.driveOrHold(
                         follower,
                         Math.signum(-gamepad1.left_stick_y) * Math.pow(Math.abs(gamepad1.left_stick_y), 1.25),

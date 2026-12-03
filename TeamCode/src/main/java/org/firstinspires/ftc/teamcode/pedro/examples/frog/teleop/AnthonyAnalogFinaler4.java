@@ -12,7 +12,7 @@
 //
 //import static com.pedropathing.api.Paths.line;
 //
-//@TeleOp(name = "Anthony's Analog Finaler4")
+//@TeleOp(name = "3.3 Anthony's Analog Finaler4")
 //public class AnthonyAnalogFinaler4 extends OpMode {
 //
 //    private Follower follower;

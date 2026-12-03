@@ -18,7 +18,7 @@ import org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.TransferSub
 import static com.pedropathing.api.Paths.line;
 import static org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.ShootSequence.rapidFire4;
 
-@TeleOp(name = "Testing DriveOrHold")
+@TeleOp(name = "5.1 Testing DriveOrHold")
 public class AnthonyAnalogFinalester extends OpMode {
 
     private Follower follower;

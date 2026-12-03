@@ -14,7 +14,7 @@ import org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.TransferSub
 
 import static com.pedropathing.api.Paths.line;
 
-@TeleOp(name = "Robot TeleOp No Shoot Sequence")
+@TeleOp(name = "3.1 Robot TeleOp No Shoot Sequence")
 public class AnthonyAnalogFinalest extends OpMode {
 
     private Follower follower;

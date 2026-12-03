@@ -17,7 +17,7 @@ import org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.TransferSub
 import static com.pedropathing.api.Paths.line;
 import static org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.ShootSequence.rapidFire4;
 
-@TeleOp(name = "2nd Firing Mech E Robot TeleOp 2 Saved Pos")
+@TeleOp(name = "4.3 2nd Firing Mech E Robot TeleOp 2 Saved Pos")
 public class AnthonyAnalogFinalest3 extends OpMode {
 
     private Follower follower;

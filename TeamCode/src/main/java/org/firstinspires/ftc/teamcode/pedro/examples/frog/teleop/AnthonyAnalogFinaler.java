@@ -9,7 +9,7 @@
 //import org.firstinspires.ftc.teamcode.pedro.examples.subclasses.ShooterSubclass;
 //import org.firstinspires.ftc.teamcode.pedro.examples.subclasses.TransferSubclass;
 //
-//@TeleOp(name = "Anthony's Analog Finaler")
+//@TeleOp(name = "3.0 Anthony's Analog Finaler")
 //public class AnthonyAnalogFinaler extends OpMode {
 //
 //    private Follower follower;

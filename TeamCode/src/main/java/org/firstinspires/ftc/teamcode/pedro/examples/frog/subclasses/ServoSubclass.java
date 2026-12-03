@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 @Config
 public class ServoSubclass {
 
-    private Servo holdServo, rampServo;
+    private Servo holdServo, rampServo,rampServo2;
     public static double holdServoPos = 0.25;
     public static double rampServoPos = 0.0;
 
@@ -15,8 +15,10 @@ public class ServoSubclass {
     public void init(HardwareMap hardwareMap) {
         holdServo = hardwareMap.get(Servo.class,"holdServo");
         rampServo = hardwareMap.get(Servo.class, "rampServo");
+        rampServo2 = hardwareMap.get(Servo.class, "rampServo2");
         holdServo.setPosition(holdServoPos);
         rampServo.setPosition(rampServoPos);
+        rampServo2.setPosition(rampServoPos);
     }
 
     public void update() {
@@ -37,11 +39,13 @@ public class ServoSubclass {
     public void servoUp() {
         rampServoPos = 1.0;
         rampServo.setPosition(rampServoPos);
+        rampServo2.setPosition(rampServoPos);
     }
 
     public void servoDown() {
         rampServoPos = 0.0;
         rampServo.setPosition(rampServoPos);
+        rampServo2.setPosition(rampServoPos);
     }
 
     public void holdServoIncrementUp() {
@@ -60,12 +64,14 @@ public class ServoSubclass {
         rampServoPos = Math.min(1.0, rampServoPos + 0.01);
 
         rampServo.setPosition(rampServoPos);
+        rampServo2.setPosition(rampServoPos);
     }
 
     public void rampServoIncrementDown() {
         rampServoPos = Math.max(0.0, rampServoPos - 0.01);
 
         rampServo.setPosition(rampServoPos);
+        rampServo2.setPosition(rampServoPos);
     }
 
     public double getHoldPosition() {
