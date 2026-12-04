@@ -16,6 +16,8 @@ public class ServoSubclass {
         holdServo = hardwareMap.get(Servo.class,"holdServo");
         rampServo = hardwareMap.get(Servo.class, "rampServo");
         rampServo2 = hardwareMap.get(Servo.class, "rampServo2");
+        rampServo.setDirection(Servo.Direction.FORWARD);
+        rampServo2.setDirection(Servo.Direction.REVERSE);
         holdServo.setPosition(holdServoPos);
         rampServo.setPosition(rampServoPos);
         rampServo2.setPosition(rampServoPos);

@@ -60,7 +60,7 @@ public class SideWallLP extends LinearOpMode {
                     servo.servoBlock();
                     servo.servoDown();
                 }),
-                waitMs(1000),
+                waitMs(2000),
 
                 // 4. drive to flower & intake more pollen for 1.5s then stop
                 parallel(
@@ -69,7 +69,7 @@ public class SideWallLP extends LinearOpMode {
                                 instant(() -> {
                                     transfer.transferOn();
                                 }),
-                                waitMs(2500),
+                                waitMs(5000),
                                 instant(() -> {
                                     transfer.transferOff();
                                 })
