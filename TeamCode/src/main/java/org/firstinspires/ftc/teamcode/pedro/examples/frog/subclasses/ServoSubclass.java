@@ -39,7 +39,7 @@ public class ServoSubclass {
     }
 
     public void servoUp() {
-        rampServoPos = 1.0;
+        rampServoPos = 0.8;
         rampServo.setPosition(rampServoPos);
         rampServo2.setPosition(rampServoPos);
     }
@@ -75,6 +75,18 @@ public class ServoSubclass {
         rampServo.setPosition(rampServoPos);
         rampServo2.setPosition(rampServoPos);
     }
+//    public void incrementServo(double increment) {
+//        if (increment > 0) {
+//            rampServoPos = Math.min(1.0, rampServoPos + increment);
+//            rampServo.setPosition(rampServoPos);
+//            rampServo2.setPosition(rampServoPos);
+//        }
+//        else if (increment < 0) {
+//            rampServoPos = Math.max(0.0, rampServoPos + increment);
+//            rampServo.setPosition(rampServoPos);
+//            rampServo2.setPosition(rampServoPos);
+//        }
+//    }
 
     public double getHoldPosition() {
         return holdServo.getPosition();
