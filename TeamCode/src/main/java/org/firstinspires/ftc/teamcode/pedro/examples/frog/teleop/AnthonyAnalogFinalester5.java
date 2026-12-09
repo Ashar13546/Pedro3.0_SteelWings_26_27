@@ -92,37 +92,32 @@ public class AnthonyAnalogFinalester5 extends OpMode {
                 weaverDriving = false;
             }
         }
+
+        if (gamepad1.left_stick_button && !lastLStickButton) {
+            LStickButtonToggle = !LStickButtonToggle;
+        }
+        lastLStickButton = gamepad1.left_stick_button;
+
         if (!weaverDriving) {
-            if (!lastLStickButton) {
-                LStickButtonToggle = !LStickButtonToggle;
-                if (LStickButtonToggle) {
-                    ManualDrive.driveOrHold(
-                            follower,
-                            (-gamepad1.left_stick_y * 0.25),
-                            (-gamepad1.left_stick_x * 0.25),
-                            (-gamepad1.right_stick_x * 0.25)
-                    );
-                }
-                else {
-                    ManualDrive.driveOrHold(
-                            follower,
-                            Math.signum(-gamepad1.left_stick_y) * Math.pow(Math.abs(gamepad1.left_stick_y), 1.25),
-                            Math.signum(-gamepad1.left_stick_x) * Math.pow(Math.abs(gamepad1.left_stick_x), 1.25),
-                            Math.signum(-gamepad1.right_stick_x) * Math.pow(Math.abs(gamepad1.right_stick_x), 1.25)
-                    );
-                }
-            }
-            else {
+            if (!LStickButtonToggle) {
                 ManualDrive.driveOrHold(
                         follower,
                         Math.signum(-gamepad1.left_stick_y) * Math.pow(Math.abs(gamepad1.left_stick_y), 1.25),
                         Math.signum(-gamepad1.left_stick_x) * Math.pow(Math.abs(gamepad1.left_stick_x), 1.25),
                         Math.signum(-gamepad1.right_stick_x) * Math.pow(Math.abs(gamepad1.right_stick_x), 1.25)
-                    );
-                }
+                );
+            } else {
+                ManualDrive.driveOrHold(
+                        follower,
+                        (-gamepad1.left_stick_y * 0.25),
+                        (-gamepad1.left_stick_x * 0.25),
+                        (-gamepad1.right_stick_x * 0.25)
+                );
             }
+        }
+
         follower.update();
-        lastLStickButton = gamepad1.left_stick_button;
+
 
         boolean isShootingSequenceRunning = (activeShootCommand != null && activeShootCommand.isScheduled());
         boolean shootButtonPressed = gamepad1.b;
@@ -183,9 +178,9 @@ public class AnthonyAnalogFinalester5 extends OpMode {
                 }
             }
 
-            if (gamepad1.right_stick_y < -0.15 && gamepad1.options) {
+            if (gamepad1.right_stick_y < -0.15 && gamepad1.share) {
                 servo.rampServoIncrementUp();
-            } else if (gamepad1.right_stick_y > 0.15 && gamepad1.options) {
+            } else if (gamepad1.right_stick_y > 0.15 && gamepad1.share) {
                 servo.rampServoIncrementDown();
             }
 
