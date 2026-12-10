@@ -34,7 +34,8 @@ public class SideWallRP extends LinearOpMode {
     private final Pose start = poseFactory.of(132, 118, 90);
     private final Pose path1Start = poseFactory.of(132, 118, 180);
     private final Pose path1 = poseFactory.of(83, 120, 95);
-    private final Pose point2 = poseFactory.of(125, 95, 0);
+    private final Pose point2 = poseFactory.of(124.5, 90, 0);
+    private final Pose point2Control1 = poseFactory.of(100, 100, 0);
     private final Pose point3 = poseFactory.of(83, 120, 95);
     private final Pose point4 = poseFactory.of(128, 50, 180); // x 125
     private final Pose point4Control1 = poseFactory.of(118, 121, 0);
@@ -141,7 +142,8 @@ public class SideWallRP extends LinearOpMode {
     }
 
     public Path intakePollenPos() {
-        return line(path1, point2).linear(path1, point2);
+        return curve(path1, point2Control1, point2).linear(path1, point2);
+//        return line(path1, point2).linear(path1, point2);
     }
 
     public Path shootPos2() {
