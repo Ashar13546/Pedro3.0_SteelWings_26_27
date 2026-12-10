@@ -35,7 +35,8 @@ public class BackWallLP extends LinearOpMode {
     private final Pose start = poseFactory.of(132, 118, 90);
     private final Pose path1Start = poseFactory.of(94.33, 131, 270);
     private final Pose path1 = poseFactory.of(83, 120, 275-180);
-    private final Pose point2 = poseFactory.of(125, 95, 0);
+    private final Pose point2 = poseFactory.of(124.5, 90, 0);
+    private final Pose point2Control1 = poseFactory.of(100, 100, 0);
     private final Pose point3 = poseFactory.of(83, 120, 275-180);
     private final Pose point4 = poseFactory.of(128, 20, 180); //x 130
     private final Pose point4Control1 = poseFactory.of(45, 15, 0);
@@ -140,7 +141,8 @@ public class BackWallLP extends LinearOpMode {
     }
 
     public Path intakePollenPos() {
-        return line(path1, point2).linear(path1, point2);
+        return curve(path1, point2Control1, point2).linear(path1, point2);
+//        return line(path1, point2).linear(path1, point2);
     }
 
     public Path shootPos2() {
