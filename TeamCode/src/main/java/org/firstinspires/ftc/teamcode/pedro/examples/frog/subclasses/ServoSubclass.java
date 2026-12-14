@@ -9,7 +9,7 @@ public class ServoSubclass {
 
     private Servo holdServo, rampServo,rampServo2;
     public static double holdServoPos = 0.25;
-    public static double rampServoPos = 0.0;
+    public static double rampServoPos = 0.8;
 
 
     public void init(HardwareMap hardwareMap) {
