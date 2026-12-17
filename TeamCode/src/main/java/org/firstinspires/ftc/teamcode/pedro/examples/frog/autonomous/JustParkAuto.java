@@ -18,7 +18,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "Just Park Auto", group = "Autonomous")
+@Autonomous(name = "JPL", group = "Autonomous")
 public class JustParkAuto extends LinearOpMode {
 
     private Follower follower;
