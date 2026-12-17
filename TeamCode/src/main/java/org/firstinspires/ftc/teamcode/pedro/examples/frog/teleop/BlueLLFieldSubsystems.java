@@ -1,4 +1,4 @@
-//package org.firstinspires.ftc.teamcode.pedro.examples.teleop;
+//package org.firstinspires.ftc.teamcode.pedro.examples.frog.teleop;
 //
 //import com.pedropathing.drivetrain.DrivePowers;
 //import com.pedropathing.follower.Follower;
@@ -8,16 +8,14 @@
 //import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 //
 //import org.firstinspires.ftc.teamcode.pedro.Constants;
-//import org.firstinspires.ftc.teamcode.pedro.examples.subclasses.IntakeSubclass;
-//import org.firstinspires.ftc.teamcode.pedro.examples.subclasses.LimeLightAprilTag;
-//import org.firstinspires.ftc.teamcode.pedro.examples.subclasses.ShooterSubclass;
-//import org.firstinspires.ftc.teamcode.pedro.examples.subclasses.TransferSubclass;
+//import org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.LimeLightAprilTag;
+//import org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.ShooterSubclass;
+//import org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.TransferSubclass;
 //
 //@TeleOp(name = "Blue Limelight + Field + Subsystems")
 //public class BlueLLFieldSubsystems extends LinearOpMode {
 //
 //    private Follower follower;
-//    private IntakeSubclass intake;
 //    private ShooterSubclass shooter;
 //    private TransferSubclass transfer;
 //
@@ -32,11 +30,9 @@
 //    public void runOpMode() throws InterruptedException {
 //        follower = Constants.create(hardwareMap);
 //
-//        intake = new IntakeSubclass();
 //        shooter = new ShooterSubclass();
 //        transfer = new TransferSubclass();
 //
-//        intake.init(hardwareMap);
 //        shooter.init(hardwareMap);
 //        transfer.init(hardwareMap);
 //
@@ -87,14 +83,6 @@
 //            follower.manual(powers);
 //            follower.update();
 //
-//            // Intake
-//            if (gamepad1.right_bumper) {
-//                intake.intakeOn();
-//            } else if (gamepad1.left_bumper) {
-//                intake.intakeReverse();
-//            } else {
-//                intake.intakeOff();
-//            }
 //
 //            // Shooter
 //            if (gamepad1.y) {
