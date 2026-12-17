@@ -18,10 +18,12 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.PoseStorage;
 import org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.ServoSubclass;
 import org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.ShootSequence;
 import org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.ShooterSubclass;
 import org.firstinspires.ftc.teamcode.pedro.examples.frog.subclasses.TransferSubclass;
+
 @Autonomous(name = "SWRP", group = "Autonomous")
 public class SideWallRP extends LinearOpMode {
     private ShooterSubclass shooter = new ShooterSubclass();
@@ -37,21 +39,17 @@ public class SideWallRP extends LinearOpMode {
     private final Pose point2 = poseFactory.of(124.5, 90, 0);
     private final Pose point2Control1 = poseFactory.of(100, 100, 0);
     private final Pose point3 = poseFactory.of(83, 120, 95);
-    private final Pose point4 = poseFactory.of(128, 50, 180); // x 125
+    private final Pose point4 = poseFactory.of(128, 50, 180);
     private final Pose point4Control1 = poseFactory.of(118, 121, 0);
-//    private final Pose point4 = poseFactory.of(128, 50, 180); // 130
-//    private final Pose point4Control1 = poseFactory.of(40, 6, 0);
-
-
 
     public Command autoRoutine() {
         return sequential(
-                // 0. (initialize ramp servo to up position)
+// 0. (initialize ramp servo to up position)
                 instant(() -> servo.servoUp()),
-                // 1. drive to shooting position
+// 1. drive to shooting position
                 follow(follower, shootPos1()),
 
-                // 2. spin up the shooter & wait till targetRPM
+// 2. spin up the shooter & wait till targetRPM
                 race(
                         ShootSequence.rapidFire4(3200, shooter, transfer, servo),
                         waitMs(10000)
@@ -64,7 +62,7 @@ public class SideWallRP extends LinearOpMode {
                 }),
                 waitMs(2000),
 
-                // 4. drive to flower & intake more pollen for 1.5s then stop
+// 4. drive to flower & intake more pollen for 1.5s then stop
                 parallel(
                         follow(follower, intakePollenPos()),
                         sequential(
@@ -78,11 +76,11 @@ public class SideWallRP extends LinearOpMode {
                         )
                 ),
 
-                // 5. drive to shooting pos (again)
+// 5. drive to shooting pos (again)
                 follow(follower, shootPos2()),
                 instant(() -> servo.servoUp()),
 
-                // 6. spin up the shooter & wait till targetRPM (again) & raise ramp servo
+// 6. spin up the shooter & wait till targetRPM (again) & raise ramp servo
                 race(
                         ShootSequence.rapidFire4(3200, shooter, transfer, servo),
                         waitMs(10000)
@@ -93,12 +91,10 @@ public class SideWallRP extends LinearOpMode {
                     servo.servoBlock();
                 }),
 
-                // 8. drive to park
+// 8. drive to park
                 follow(follower, park())
-
         );
     }
-
 
     @Override
     public void runOpMode() {
@@ -115,12 +111,14 @@ public class SideWallRP extends LinearOpMode {
 
         follower.setPose(path1Start);
         follower.update();
+        PoseStorage.currentPose = follower.pose();
 
         waitForStart();
         schedule(autoRoutine());
 
         while (opModeIsActive()) {
             follower.update();
+            PoseStorage.currentPose = follower.pose();
             shooter.update();
             Scheduler.execute();
 
@@ -143,7 +141,6 @@ public class SideWallRP extends LinearOpMode {
 
     public Path intakePollenPos() {
         return curve(path1, point2Control1, point2).linear(path1, point2);
-//        return line(path1, point2).linear(path1, point2);
     }
 
     public Path shootPos2() {
@@ -154,3 +151,4 @@ public class SideWallRP extends LinearOpMode {
         return curve(point3, point4Control1, point4).linear(point3, point4);
     }
 }
+
